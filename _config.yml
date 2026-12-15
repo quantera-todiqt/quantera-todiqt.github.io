@@ -20,3 +20,19 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+
+# ToDiQT Seminars: one file per talk in the _seminars folder
+collections:
+  seminars:
+    output: true
+    permalink: /seminars/:name.html
+
+defaults:
+  - scope:
+      path: ""
+      type: seminars
+    values:
+      layout: seminar
+
+# Needed so upcoming (future-dated) seminars are published
+future: true
