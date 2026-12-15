@@ -1,0 +1,42 @@
+---
+layout: default
+---
+{% assign d = page.date | date: "%Y%m%d" %}
+{% assign st = page.start_time | remove: ":" %}
+{% assign et = page.end_time | remove: ":" %}
+{% capture gcal %}https://calendar.google.com/calendar/render?action=TEMPLATE&text={{ "ToDiQT Seminar: " | append: page.speaker | url_encode }}&dates={{ d }}T{{ st }}00/{{ d }}T{{ et }}00&ctz=Europe/Vienna&details={{ page.title | append: " — " | append: site.url | append: page.url | url_encode }}{% endcapture %}
+
+<section class="wrapper style1 fade-up">
+<div class="inner">
+
+<p style="margin-bottom:.3rem; text-transform:uppercase; letter-spacing:.08em; font-size:.75rem; opacity:.7;">ToDiQT Seminars</p>
+<h2>{{ page.title }}</h2>
+
+<p style="font-size:1.1rem; margin-bottom:.4rem;">
+  <strong>{% if page.speaker_url and page.speaker_url != "" %}<a href="{{ page.speaker_url }}">{{ page.speaker }}</a>{% else %}{{ page.speaker }}{% endif %}</strong>{% if page.affiliation %} ({{ page.affiliation }}){% endif %}
+</p>
+
+<p>
+  <strong>{{ page.date | date: "%A, %-d %B %Y" }}</strong>
+  &nbsp;|&nbsp; {{ page.start_time }}–{{ page.end_time }} {{ page.timezone }}
+  &nbsp;|&nbsp; Online (Zoom)
+</p>
+
+<ul class="actions">
+  {% if page.join_url and page.join_url != "" %}<li><a href="{{ page.join_url }}" class="button primary">Join on Zoom</a></li>{% endif %}
+  <li><a href="{{ gcal | strip_newlines }}" class="button">Add to calendar</a></li>
+  {% if page.arxiv and page.arxiv != "" %}<li><a href="{{ page.arxiv }}" class="button">Paper (arXiv)</a></li>{% endif %}
+  {% if page.slides and page.slides != "" %}<li><a href="{{ page.slides }}" class="button">Slides</a></li>{% endif %}
+  {% if page.recording and page.recording != "" %}<li><a href="{{ page.recording }}" class="button">Recording</a></li>{% endif %}
+</ul>
+{% unless page.join_url and page.join_url != "" %}
+<p style="font-size:.9rem; opacity:.8;"><em>The Zoom link is sent by email with the seminar announcement. To receive it, please <a href="/#contact">contact us</a>.</em></p>
+{% endunless %}
+
+<h3>Abstract</h3>
+{{ content }}
+
+<p><a href="/seminars.html">&larr; Back to ToDiQT Seminars</a></p>
+
+</div>
+</section>
